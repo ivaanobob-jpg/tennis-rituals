@@ -25,19 +25,19 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-zinc-50 dark:bg-black px-4">
-      <div className="max-w-md w-full space-y-8 bg-white dark:bg-zinc-900 p-8 rounded-lg shadow-sm border border-zinc-100 dark:border-zinc-800">
-        <div>
-          <h2 className="text-center text-3xl font-serif font-bold text-zinc-900 dark:text-zinc-50">
+    <div className="min-h-screen flex items-center justify-center bg-white px-6">
+      <div className="max-w-md w-full border border-border p-10">
+        <div className="mb-10 text-center">
+          <h2 className="text-[24px] font-[800] text-black uppercase tracking-tight mb-2">
             Admin Access
           </h2>
-          <p className="mt-2 text-center text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-[11px] font-bold uppercase text-[#999] tracking-widest">
             Enter password to manage Tennis Rituals
           </p>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+        <form className="space-y-6" onSubmit={handleSubmit}>
           <div>
-            <label htmlFor="password" title="Password" className="sr-only">
+            <label htmlFor="password" title="Password" className="block text-[10px] font-bold uppercase tracking-widest text-black mb-2">
               Password
             </label>
             <input
@@ -45,15 +45,15 @@ export default function LoginForm() {
               name="password"
               type="password"
               required
-              className="appearance-none relative block w-full px-3 py-3 border border-zinc-300 dark:border-zinc-700 placeholder-zinc-500 text-zinc-900 dark:text-white dark:bg-black rounded-md focus:outline-none focus:ring-zinc-500 focus:border-zinc-500 focus:z-10 sm:text-sm"
-              placeholder="Password"
+              className="w-full px-4 py-3 bg-[#F5F5F5] border border-border text-[13px] font-medium outline-none focus:bg-white focus:border-black"
+              placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
 
           {error && (
-            <div className="text-red-500 text-sm text-center">
+            <div className="text-accent text-[10px] font-bold uppercase tracking-widest text-center">
               {error}
             </div>
           )}
@@ -62,7 +62,7 @@ export default function LoginForm() {
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-black hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-zinc-500 disabled:opacity-50 transition-colors"
+              className="w-full flex justify-center py-3 bg-black text-white text-[11px] font-[800] uppercase tracking-[0.2em] hover:bg-accent transition-colors disabled:opacity-50"
             >
               {loading ? 'Authenticating...' : 'Sign in'}
             </button>

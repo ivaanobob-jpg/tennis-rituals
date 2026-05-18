@@ -23,19 +23,20 @@ export default async function PostPage({ params }: PostPageProps) {
   }
 
   return (
-    <article className="bg-white dark:bg-black min-h-screen">
+    <article className="bg-white min-h-screen">
       {/* Article Header */}
-      <header className="py-16 px-4 sm:px-6 lg:px-8 border-b border-zinc-100 dark:border-zinc-900">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-block px-3 py-1 bg-zinc-100 dark:bg-zinc-900 text-xs font-medium uppercase tracking-wider text-zinc-500 rounded-full mb-6">
-            {post.category}
+      <header className="py-16 px-6 sm:px-10 border-b border-border">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-6">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent">
+              {post.category}
+            </span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50 mb-8">
+          <h1 className="text-[36px] sm:text-[54px] font-[800] leading-[1.05] tracking-tighter text-black uppercase mb-8">
             {post.title}
           </h1>
-          <div className="flex items-center justify-center gap-4 text-sm text-zinc-500">
-            <span className="font-medium text-zinc-900 dark:text-zinc-50">{post.author}</span>
-            <span className="h-1 w-1 rounded-full bg-zinc-300" />
+          <div className="flex items-center gap-6 text-[10px] font-bold uppercase text-[#999] tracking-widest pb-2">
+            <span className="text-black">BY {post.author}</span>
             <span>{new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
           </div>
         </div>
@@ -43,8 +44,8 @@ export default async function PostPage({ params }: PostPageProps) {
 
       {/* Hero Image */}
       {post.thumbnail_url && (
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="relative aspect-[21/9] overflow-hidden bg-zinc-100 dark:bg-zinc-900 rounded-lg">
+        <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 py-10">
+          <div className="relative aspect-[21/9] overflow-hidden bg-[#F5F5F5]">
             <Image
               src={post.thumbnail_url}
               alt={post.title}
@@ -57,30 +58,27 @@ export default async function PostPage({ params }: PostPageProps) {
       )}
 
       {/* Article Content */}
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-3xl mx-auto px-6 sm:px-10 py-12">
         <div 
-          className="prose prose-lg dark:prose-invert prose-zinc prose-serif max-w-none 
-            prose-headings:font-serif prose-headings:font-bold 
-            prose-p:leading-relaxed prose-p:text-zinc-800 dark:prose-p:text-zinc-300
-            prose-blockquote:italic prose-blockquote:border-l-4 prose-blockquote:border-zinc-300
-            prose-img:rounded-lg"
+          className="prose prose-zinc max-w-none 
+            prose-p:text-[15px] prose-p:leading-[1.6] prose-p:text-black/90 prose-p:font-normal
+            prose-headings:text-black prose-headings:font-[800] prose-headings:uppercase prose-headings:tracking-tight
+            prose-strong:font-bold prose-strong:text-black
+            prose-blockquote:border-l-2 prose-blockquote:border-black prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-lg
+            prose-img:rounded-none prose-img:border prose-img:border-border"
         >
-          {/* We're using dangerouslySetInnerHTML because we'll likely store markdown/html from the admin editor */}
           <div dangerouslySetInnerHTML={{ __html: post.body }} />
         </div>
 
         {/* Article Footer */}
-        <footer className="mt-16 pt-8 border-t border-zinc-100 dark:border-zinc-900">
+        <footer className="mt-20 pt-10 border-t border-border">
           <div className="flex justify-between items-center">
             <Link 
               href="/"
-              className="text-sm font-medium text-zinc-500 hover:text-black dark:hover:text-white flex items-center gap-2 transition-colors"
+              className="text-[11px] font-[800] uppercase tracking-widest text-black hover:underline flex items-center gap-2"
             >
               ← Back to home
             </Link>
-            <div className="flex gap-4">
-              {/* Share links could go here */}
-            </div>
           </div>
         </footer>
       </div>

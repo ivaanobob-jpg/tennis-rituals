@@ -8,30 +8,38 @@ interface PostCardProps {
 
 export default function PostCard({ post }: PostCardProps) {
   return (
-    <Link href={`/posts/${post.id}`} className="group block">
-      <article className="space-y-4">
+    <Link href={`/posts/${post.id}`} className="group block mb-10">
+      <article className="space-y-3">
         {post.thumbnail_url && (
-          <div className="relative aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+          <div className="relative aspect-[16/10] overflow-hidden bg-[#F5F5F5]">
             <Image
               src={post.thumbnail_url}
               alt={post.title}
               fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover transition-none"
             />
           </div>
         )}
         <div className="space-y-2">
-          <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-zinc-500">
-            <span>{post.category}</span>
-            <span className="h-1 w-1 rounded-full bg-zinc-300" />
-            <span>{new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-accent">
+              {post.category}
+            </span>
           </div>
-          <h3 className="text-xl font-serif font-bold group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">
+          
+          <h3 className="text-[22px] font-[800] leading-[1.1] text-black group-hover:underline">
             {post.title}
           </h3>
-          <p className="text-zinc-600 dark:text-zinc-400 line-clamp-2 text-sm leading-relaxed">
+          
+          <p className="text-[15px] font-normal leading-[1.6] text-black/80 line-clamp-2">
             {post.excerpt}
           </p>
+
+          <div className="pt-1">
+            <span className="text-[10px] font-medium uppercase text-[#999] tracking-wider">
+              {new Date(post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            </span>
+          </div>
         </div>
       </article>
     </Link>

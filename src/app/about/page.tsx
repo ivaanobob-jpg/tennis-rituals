@@ -1,15 +1,19 @@
 export default function AboutPage() {
   return (
-    <div className="bg-white dark:bg-black min-h-screen py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
-        <header className="mb-12">
-          <h1 className="text-4xl sm:text-5xl font-serif font-bold text-zinc-900 dark:text-zinc-50 mb-6">About Tennis Rituals</h1>
-          <p className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed italic">
+    <div className="bg-white min-h-screen py-20 px-6 sm:px-10 text-black">
+      <div className="max-w-4xl mx-auto">
+        <header className="mb-16 border-b border-border pb-10">
+          <h1 className="text-[40px] sm:text-[64px] font-[800] text-black uppercase tracking-tighter leading-none mb-10">About Tennis Rituals</h1>
+          <p className="text-[18px] sm:text-[24px] text-black/60 leading-tight font-medium uppercase italic">
             "The difference between a good player and a great player is what they do when nobody is watching."
           </p>
         </header>
 
-        <div className="prose prose-lg dark:prose-invert prose-zinc prose-serif">
+        <div className="prose prose-zinc max-w-none 
+          prose-p:text-[15px] prose-p:leading-[1.6] prose-p:text-black/90 prose-p:font-normal
+          prose-headings:text-black prose-headings:font-[800] prose-headings:uppercase prose-headings:tracking-tight
+          prose-strong:font-[700] prose-strong:text-black
+          prose-li:text-[15px] prose-li:leading-[1.6]">
           <p>
             Tennis Rituals is a digital publication dedicated to exploring the psychological and physical 
             frameworks that define elite performance on the court. 

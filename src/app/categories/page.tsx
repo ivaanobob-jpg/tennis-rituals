@@ -29,18 +29,18 @@ export default async function CategoriesPage({ searchParams }: CategoriesPagePro
   }
 
   return (
-    <div className="bg-white dark:bg-black min-h-screen py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-12">
-          <h1 className="text-4xl font-serif font-bold text-zinc-900 dark:text-zinc-50 mb-6">Archive</h1>
+    <div className="bg-white min-h-screen py-16 px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
+        <header className="mb-16 border-b border-border pb-8">
+          <h1 className="text-[40px] font-[800] text-black uppercase tracking-tight mb-8">Archive</h1>
           
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
             <Link
               href="/categories"
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+              className={`text-[11px] font-bold uppercase tracking-[0.2em] transition-colors hover:underline ${
                 !category 
-                  ? 'bg-black text-white dark:bg-white dark:text-black' 
-                  : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                  ? 'text-accent' 
+                  : 'text-black'
               }`}
             >
               All
@@ -49,10 +49,10 @@ export default async function CategoriesPage({ searchParams }: CategoriesPagePro
               <Link
                 key={cat}
                 href={`/categories?category=${encodeURIComponent(cat)}`}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                className={`text-[11px] font-bold uppercase tracking-[0.2em] transition-colors hover:underline ${
                   category === cat
-                    ? 'bg-black text-white dark:bg-white dark:text-black' 
-                    : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                    ? 'text-accent' 
+                    : 'text-black'
                 }`}
               >
                 {cat}
@@ -62,14 +62,14 @@ export default async function CategoriesPage({ searchParams }: CategoriesPagePro
         </header>
 
         {posts && posts.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
             {posts.map((post: Post) => (
               <PostCard key={post.id} post={post} />
             ))}
           </div>
         ) : (
-          <div className="py-20 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
-            <p className="text-zinc-500">No posts found in this category.</p>
+          <div className="py-32 text-center border border-dashed border-border">
+            <p className="text-[#999] text-[13px] uppercase tracking-widest font-bold">No posts found in this category.</p>
           </div>
         )}
       </div>

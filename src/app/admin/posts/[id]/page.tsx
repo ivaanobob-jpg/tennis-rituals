@@ -27,11 +27,11 @@ export default async function EditPostPage({ params }: EditPostPageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-black py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl mx-auto">
-        <header className="mb-12">
-          <h1 className="text-4xl font-serif font-bold text-zinc-900 dark:text-zinc-50">Edit Post</h1>
-          <p className="mt-2 text-zinc-600 dark:text-zinc-400">Refine your editorial content.</p>
+    <div className="min-h-screen bg-white py-16 px-6 sm:px-10">
+      <div className="max-w-7xl mx-auto">
+        <header className="mb-12 pb-6 border-b border-border">
+          <h1 className="text-[32px] font-[800] text-black uppercase tracking-tight">Edit Post</h1>
+          <p className="mt-1 text-[11px] font-bold uppercase text-[#999] tracking-widest">Refine your editorial content.</p>
         </header>
 
         <PostForm post={post} />

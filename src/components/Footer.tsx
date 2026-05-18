@@ -2,22 +2,30 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-white border-t border-zinc-200 dark:bg-black dark:border-zinc-800 py-12 text-zinc-500 dark:text-zinc-400">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8">
-          <div>
-            <h2 className="text-lg font-serif font-bold tracking-tight text-black dark:text-white">TENNIS RITUALS</h2>
-            <p className="mt-2 text-sm max-w-xs">
+    <footer className="bg-white border-t border-border py-16 px-6 sm:px-10 text-black">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12">
+          <div className="max-w-xs">
+            <h2 className="text-[18px] font-[800] tracking-tighter leading-none mb-4">TENNIS RITUALS</h2>
+            <p className="text-[13px] text-black/60 leading-normal font-medium">
               A serious publication focused on the habits, routines, and mental preparation of elite tennis players.
             </p>
           </div>
-          <div className="flex flex-col items-center md:items-end gap-4">
-            <div className="text-sm">
-              © {new Date().getFullYear()} Tennis Rituals. All rights reserved.
+          
+          <div className="flex flex-col items-start md:items-end gap-6">
+            <div className="flex gap-8">
+              <Link href="/categories" className="text-[11px] font-bold uppercase tracking-widest hover:underline">Categories</Link>
+              <Link href="/about" className="text-[11px] font-bold uppercase tracking-widest hover:underline">About</Link>
             </div>
-            <Link href="/admin" className="text-xs hover:text-black dark:hover:text-white transition-colors">
-              Admin Access
-            </Link>
+            
+            <div className="flex flex-col items-start md:items-end gap-2">
+              <div className="text-[10px] font-bold uppercase text-[#999] tracking-widest">
+                © {new Date().getFullYear()} Tennis Rituals.
+              </div>
+              <Link href="/admin" className="text-[10px] font-bold uppercase text-[#999] tracking-widest hover:text-black hover:underline">
+                Admin Access
+              </Link>
+            </div>
           </div>
         </div>
       </div>
