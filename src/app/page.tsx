@@ -1,65 +1,89 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { supabase } from '@/lib/supabase';
+import PostCard from '@/components/PostCard';
+import { Post } from '@/types';
 
-export default function Home() {
+export const revalidate = 3600; // revalidate every hour
+
+export default async function Home() {
+  const { data: posts, error } = await supabase
+    .from('posts')
+    .select('*')
+    .eq('published', true)
+    .order('created_at', { ascending: false })
+    .limit(3);
+
+  if (error) {
+    console.error('Error fetching posts:', error);
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div className="bg-white dark:bg-black">
+      {/* Hero Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-zinc-100 dark:border-zinc-900">
+        <div className="max-w-5xl mx-auto">
+          <div className="max-w-3xl">
+            <h1 className="text-5xl sm:text-6xl font-serif font-bold leading-tight tracking-tight text-zinc-900 dark:text-zinc-50">
+              The rituals behind <br />
+              <span className="text-zinc-400">the championship point.</span>
+            </h1>
+            <p className="mt-6 text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+              A serious publication exploring the habits, routines, superstitions, and mental 
+              preparation of tennis players from semi-pro to elite level.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest Posts Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto">
+          <div className="flex justify-between items-end mb-12">
+            <div>
+              <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-400 mb-2">Latest Articles</h2>
+              <h3 className="text-3xl font-serif font-bold text-zinc-900 dark:text-zinc-50">Recent Rituals</h3>
+            </div>
+            <Link 
+              href="/categories" 
+              className="text-sm font-medium border-b border-zinc-900 dark:border-zinc-50 pb-1 hover:text-zinc-500 hover:border-zinc-500 transition-colors"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              View all
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {posts && posts.length > 0 ? (
+              posts.map((post: Post) => (
+                <PostCard key={post.id} post={post} />
+              ))
+            ) : (
+              <div className="col-span-full py-20 text-center border border-dashed border-zinc-200 dark:border-zinc-800 rounded-lg">
+                <p className="text-zinc-500">No posts found. Start publishing from the admin panel.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter / CTA Section */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-zinc-50 dark:bg-zinc-900/50">
+        <div className="max-w-5xl mx-auto text-center">
+          <h2 className="text-3xl font-serif font-bold mb-4">Deepen your game.</h2>
+          <p className="text-zinc-600 dark:text-zinc-400 mb-8 max-w-lg mx-auto">
+            Get the latest interviews and science-backed ritual analysis delivered twice a month.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+            <input 
+              type="email" 
+              placeholder="Email address" 
+              className="flex-grow px-4 py-3 bg-white dark:bg-black border border-zinc-200 dark:border-zinc-800 rounded-md focus:outline-none focus:ring-1 focus:ring-zinc-400"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <button className="px-8 py-3 bg-black dark:bg-white text-white dark:text-black font-medium rounded-md hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+              Subscribe
+            </button>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }

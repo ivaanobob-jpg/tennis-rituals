@@ -34,7 +34,15 @@ Run the SQL migration found in `supabase/migrations/20240518000000_create_posts_
 npm install
 ```
 
-### 5. Run the Development Server
+### 5. Seed Data (Optional)
+
+You can seed the database with some mock posts for development:
+
+```bash
+node scripts/seed.js
+```
+
+### 6. Run the Development Server
 
 ```bash
 npm run dev
